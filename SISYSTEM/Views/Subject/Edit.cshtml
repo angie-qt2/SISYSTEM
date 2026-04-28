@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model SISYSTEM.Models.Subject
+
+@{
+    ViewData["Title"] = "Edit Subject";
+}
+
+<h2>Edit Subject</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="SubjectId" />
+
+    <div class="mb-3">
+        <label asp-for="SubjectCode" class="form-label">Subject Code</label>
+        <input asp-for="SubjectCode" class="form-control" />
+        <span asp-validation-for="SubjectCode" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SubjectName" class="form-label">Subject Name</label>
+        <input asp-for="SubjectName" class="form-control" />
+        <span asp-validation-for="SubjectName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Units" class="form-label"></label>
+        <input asp-for="Units" class="form-control" type="number" />
+        <span asp-validation-for="Units" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="InstructorId" class="form-label">Instructor ID</label>
+        <input asp-for="InstructorId" class="form-control" />
+        <span asp-validation-for="InstructorId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

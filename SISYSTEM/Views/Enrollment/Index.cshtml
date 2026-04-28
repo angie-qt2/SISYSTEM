@@ -1,0 +1,45 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model IEnumerable<SISYSTEM.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Enrollment List";
+}
+
+<h2>Enrollment List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Enrollment</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Enrollment Id</th>
+            <th>Semester</th>
+            <th>Grade</th>
+            <th>Student ID</th>
+            <th>Subject ID</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EnrollmentId</td>
+                <td>@item.Semester</td>
+                <td>@item.Grade</td>
+                <td>@item.StudentId</td>
+                <td>@item.SubjectId</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.EnrollmentId">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.EnrollmentId">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.EnrollmentId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

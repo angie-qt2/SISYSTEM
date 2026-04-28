@@ -1,0 +1,26 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model SISYSTEM.Models.Instructor
+
+@{
+    ViewData["Title"] = "Delete Instructor";
+}
+
+<h2>Delete Instructor</h2>
+
+<h4>Are you sure you want to delete this instructor?</h4>
+
+<div>
+    <p><strong>Employee No:</strong> @Model.EmployeeNo</p>
+    <p><strong>First Name:</strong> @Model.FirstName</p>
+    <p><strong>Last Name:</strong> @Model.LastName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="InstructorId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

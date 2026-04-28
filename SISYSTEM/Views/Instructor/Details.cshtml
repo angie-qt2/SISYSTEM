@@ -1,0 +1,22 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model SISYSTEM.Models.Instructor
+
+@{
+    ViewData["Title"] = "Instructor Details";
+}
+
+<h2>Instructor Details</h2>
+
+<div>
+    <p><strong>Employee No:</strong> @Model.EmployeeNo</p>
+    <p><strong>First Name:</strong> @Model.FirstName</p>
+    <p><strong>Last Name:</strong> @Model.LastName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Department ID:</strong> @Model.DepartmentId</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.InstructorId" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
